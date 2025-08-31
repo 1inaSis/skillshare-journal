@@ -1,0 +1,15 @@
+{% extends 'entries/base.html' %}
+
+{% block content %}
+  <h2>{% if entry %}Edit Entry{% else %}New Entry{% endif %}</h2>
+  <form method="post">
+    {% csrf_token %}
+    <label>Title:</label>
+    <input type="text" name="title" value="{{ entry.title|default_if_none:'' }}" required>
+    
+    <label>Content:</label>
+    <textarea name="content" rows="6" required>{{ entry.content|default_if_none:'' }}</textarea>
+    
+    <button type="submit" class="btn">Save</button>
+  </form>
+{% endblock %}

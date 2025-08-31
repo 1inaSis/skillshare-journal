@@ -1,22 +1,17 @@
-from rest_framework import viewsets, permissions
-from .models import Entry, Skill, Tag
-from .serializers import EntrySerializer, SkillSerializer, TagSerializer
+from django.shortcuts import render, redirect
+from .models import Entry
+from .forms import EntryForm
 
-class EntryViewSet(viewsets.ModelViewSet):
-    queryset = Entry.objects.all()
-    serializer_class = EntrySerializer
-    permission_classes = [permissions.IsAuthenticated]
+def home(request):
+    entries = Entry.objects.all().order_by('-created_at')
+    return render(request, 'entries/home.html', {'entries': entries})
 
-    def perform_create(self, serializer):
-        serializer.save(user=self.request.user)
-
-class SkillViewSet(viewsets.ModelViewSet):
-    queryset = Skill.objects.all()
-    serializer_class = SkillSerializer
-    permission_classes = [permissions.IsAuthenticated]
-
-class TagViewSet(viewsets.ModelViewSet):
-    queryset = Tag.objects.all()
-    serializer_class = TagSerializer
-    permission_classes = [permissions.IsAuthenticated]
-
+def add_entry(request):
+    if request.method == 'POST':
+        form = EntryForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('home')
+    else:
+        form = EntryForm()
+    return render(request, 'entries/entry_form.html', {'form': form})

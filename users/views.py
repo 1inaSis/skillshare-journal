@@ -1,16 +1,18 @@
 from rest_framework import generics, permissions
-from .models import User
-from .serializers import UserSerializer, RegisterSerializer
+from django.contrib.auth import get_user_model
+from .serializers import UserRegisterSerializer, UserSerializer
 
-class RegisterView(generics.CreateAPIView):
+User = get_user_model()
+
+class RegisterUserView(generics.CreateAPIView):
     queryset = User.objects.all()
-    permission_classes = (permissions.AllowAny,)
-    serializer_class = RegisterSerializer
+    permission_classes = [permissions.AllowAny]
+    serializer_class = UserRegisterSerializer
 
-class ProfileView(generics.RetrieveUpdateAPIView):
+class UserProfileView(generics.RetrieveUpdateAPIView):
     queryset = User.objects.all()
     serializer_class = UserSerializer
-    permission_classes = (permissions.IsAuthenticated,)
+    permission_classes = [permissions.IsAuthenticated]
 
     def get_object(self):
         return self.request.user

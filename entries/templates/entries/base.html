@@ -1,0 +1,18 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Skillshare Journal</title>
+  <link rel="stylesheet" href="{% static 'entries/style.css' %}">
+</head>
+<body>
+  <nav>
+    <h1><a href="{% url 'home' %}">📓 Skillshare Journal</a></h1>
+    <a href="{% url 'add_entry' %}" class="btn">+ New Entry</a>
+  </nav>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

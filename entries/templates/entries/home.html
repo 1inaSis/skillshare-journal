@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SkillShare Journal</title>
+    <link rel="stylesheet" href="{% static 'entries/style.css' %}">
+</head>
+<body>
+    <h1>All Entries</h1>
+    <a href="{% url 'add-entry' %}">Add New Entry</a>
+    <ul>
+        {% for entry in entries %}
+            <li>
+                <h2>{{ entry.title }}</h2>
+                <p>{{ entry.content }}</p>
+                <p>Skills: {% for skill in entry.skills.all %} {{ skill.name }} {% if not forloop.last %}, {% endif %}{% endfor %}</p>
+                <p>Tags: {% for tag in entry.tags.all %} {{ tag.name }} {% if not forloop.last %}, {% endif %}{% endfor %}</p>
+            </li>
+        {% empty %}
+            <li>No entries yet.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
